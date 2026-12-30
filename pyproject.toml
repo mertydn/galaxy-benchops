@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "galaxy-benchops"
+version = "0.1.0"
+description = "Component-level benchmark for Galaxy operations: can a model configure a visualization from its declaration alone?"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+# The bench itself runs on the standard library. Node and an agent checkout are runtime
+# requirements of a bench run, not Python dependencies; see README.md.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "black", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["benchops*"]
+
+[tool.setuptools.package-data]
+benchops = ["*.mjs", "olit/*.mjs", "_env/*.mjs", "templates/*.html"]
+
+[tool.black]
+line-length = 120
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["__pycache__"]
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# Entry scripts put src on the path before importing from it, so their imports cannot come first.
+"src/benchops/run.py" = ["E402"]
+"src/benchops/report.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

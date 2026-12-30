@@ -1,0 +1,12 @@
+{
+  "name": "galaxy-benchops",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Node dependencies of the bench's Galaxy. The agent under test, its operations build and the Vega libraries it compiles with are resolved from OLIT_ROOT instead; see README.md.",
+  "license": "MIT",
+  "dependencies": {
+    "galaxy-charts-xml-parser": "1.1.1",
+    "happy-dom": "21.0.4"
+  }
+}
